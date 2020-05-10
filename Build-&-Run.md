@@ -10,4 +10,4 @@ Then use command `dotnet build` in solution or project folder.
 There is a `.sol` file for Visual Studio based IDEs (Visual studio Community, VS Code)
 
 ## Running application
-To run builded application application go to `NonTS/bin/debug/netcore3.1` and type: `.NonTS.exe <input_file_name>`
+To run builded application application go to `NonTS/bin/debug/netcore3.1` directory and type: `.NonTS.exe <input_file_name>`
