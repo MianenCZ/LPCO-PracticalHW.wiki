@@ -86,9 +86,7 @@ I optimize to avoid unnecessary cycle iterations when `i = j` there is no need t
 
 
 #### Filter duplicit constraints
-
-Cycle generating algorithm can construct mutualy isomorf cycles. Every cycle is ordered by `Edge.Id` where `Id` is integer value and is obtained as number of line in input file for particular edge. 
-Then I filtered cycles using `HashSet<Edge[]>` to obtain only unique cycles. I implemented custom comparer
+Cycle generating algorithm can construct mutually isomorph cycles. Every cycle is ordered by `Edge.Id` where `Id` for each edge equals number of line in input file. Then I filtered cycles using `HashSet<Edge[]>` to obtain only unique cycles. I implemented custom comparer
 
 ```cs
 public class EdgeCycleComparer : IEqualityComparer<Edge[]>
