@@ -164,7 +164,7 @@ public static string FormateLine<T>(
 [f3]: http://chart.apis.google.com/chart?cht=tx&chl=w_i
 [f4]: http://chart.apis.google.com/chart?cht=tx&chl=MIN(w^Tx)
 [f5]: http://chart.apis.google.com/chart?cht=tx&chl=\(a,b,c\)
-[f6]: http://chart.apis.google.com/chart?cht=tx&chl={x_a\+x_b\+x_c\geq1}
+[f6]: http://chart.apis.google.com/chart?cht=tx&chl=\bigsum_{a,b,c}x_k\geq1
 [f7]: http://chart.apis.google.com/chart?cht=tx&chl=\(a,b,c,d\)
 [f8]: http://chart.apis.google.com/chart?cht=tx&chl=\bigsum_{a,b,c,d}x_k\geq1
 [f9]: http://chart.apis.google.com/chart?cht=tx&chl={O(n^4)}
