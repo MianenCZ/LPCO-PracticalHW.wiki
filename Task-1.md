@@ -125,13 +125,13 @@ public class EdgeCycleComparer : IEqualityComparer<Edge[]>
 
 > Because there is ton of text formating necessary in my project I use my own collection formating library. 
 
-To use the library you have to determine formating function for (will be aplied onto every item in collection) inner delimiter and last delimiter (if is different).
+To use the library you have to determine formating function (will be aplied onto every item in collection), inner delimiter and last delimiter (if is different).
 ```cs
 int[] testData = Enumerable.Range(0, 3).ToArray();
 string text = testData.FormateLine(val => $"{val}", ", ", ";");
 Console.WriteLine(text);
 ```
-I coded an extension method for `IEnumerable<T>` collections:
+I created an extension method for `IEnumerable<T>` collections:
 ```cs
 public static string FormateLine<T>(
     this IEnumerable<T> collection, 
