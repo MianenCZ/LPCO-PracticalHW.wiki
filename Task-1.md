@@ -3,9 +3,9 @@ As input file I am given a weighed directed graph (with no 1-cycle and 2-cycle).
 
 ## Linear program solution
 
-Let ![f1] be a flag indicating if edge ![f2] is removed or not and let ![f3] be weigth of edge ![f2]
+Let ![f1] be a flag indicating if edge ![f2] is removed or not and let ![f3] be weigth of the edge ![f2]
 
-Then the **linear objective function** is: ![f4]
+Then the **linear objective function**: ![f4]
 
 **s.t.:**
 
@@ -164,7 +164,7 @@ public static string FormateLine<T>(
 [f3]: http://chart.apis.google.com/chart?cht=tx&chl=w_i
 [f4]: http://chart.apis.google.com/chart?cht=tx&chl=MIN(w^Tx)
 [f5]: http://chart.apis.google.com/chart?cht=tx&chl=\(a,b,c\)
-[f6]: http://chart.apis.google.com/chart?cht=tx&chl=\bigsum_{a,b,c}x_k\geq1
+[f6]: http://chart.apis.google.com/chart?cht=tx&chl={x_a+x_b+x_c\geq1}
 [f7]: http://chart.apis.google.com/chart?cht=tx&chl=\(a,b,c,d\)
 [f8]: http://chart.apis.google.com/chart?cht=tx&chl=\bigsum_{a,b,c,d}x_k\geq1
 [f9]: http://chart.apis.google.com/chart?cht=tx&chl={O(n^4)}
