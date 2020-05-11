@@ -48,7 +48,7 @@ from --> to (weigth)         //for every removed edge
 
 ## Code highlights
 #### Obtaining cycles
-> I actualy tried many approaches. But any external library ended up with much higher time consumption the my simply and obviously ugly algorithm. This scary code may be replaced in future.
+> I tried many approaches. But any external library ended up with much higher time consumption the my simply and obviously ugly algorithm. This scary code may be replaced in future.
 
 Target is to abtain all of ![f9] combinations of edges and test every one if it is not a cycle.
 
