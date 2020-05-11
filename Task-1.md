@@ -82,8 +82,7 @@ for (int i = 0; i < edges.Count; i++)
   }
 }
 ```
-I optimize to avoid unnecessary cycle iterations when `i = j` there is no need to test any `k` and `l` indexes. 
-
+I optimize to avoid unnecessary cycle iterations. (When `i = j` there is no need to test any `k` and `l` indexes)
 
 #### Filter duplicit constraints
 Cycle generating algorithm can construct mutually isomorph cycles. Every cycle is ordered by `Edge.Id` where `Id` for each edge equals number of line in input file. To get unique cycles I implemented  custom comparer as follows:
@@ -109,8 +108,8 @@ public class EdgeCycleComparer : IEqualityComparer<Edge[]>
 }
 ```
 
-#### Format collection into output
-> I want write something like `0, 1, 2;`:
+#### Formating object collections
+> I want to write something like `0, 1, 2;`:
 > in C#:
 > ```cs
 > int[] testData = Enumerable.Range(0, 3).ToArray();
@@ -124,7 +123,9 @@ public class EdgeCycleComparer : IEqualityComparer<Edge[]>
 > }
 > ```
 
-There is much text formating in my project. I decided to code simple to use collection formating. You have to determine formating function for (will be aplied onto every item in collection) inner delimiter and last delimiter (if is different).
+> Because there is ton of text formating necessary in my project I use my own collection formating library. 
+
+To use the library you have to determine formating function for (will be aplied onto every item in collection) inner delimiter and last delimiter (if is different).
 ```cs
 int[] testData = Enumerable.Range(0, 3).ToArray();
 string text = testData.FormateLine(val => $"{val}", ", ", ";");
