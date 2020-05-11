@@ -1,5 +1,5 @@
 ## Task 
-Remove edges with minimal weight from input weighed directed graph (with no 1-cycle and 2-cycle) s.t. the new graph has no 3-cycle and 4- cycle.
+As input file I am given a weighed directed graph (with no 1-cycle and 2-cycle). Task is to remove edges with minimal weight from input graph s.t. the new graph has no 3-cycle and 4-cycle.
 
 ## Linear program solution
 
