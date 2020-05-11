@@ -39,7 +39,7 @@ Total time: 1.019235 sec
 ```
 
 #### Solver output
-Solver produces it's own output and alongside the solution output as folows:
+Solver produces it's own output alongside the solution output defined as follows:
 ```
 #OUTPUT:
 from --> to (weigth)         //for every removed edge
@@ -48,9 +48,9 @@ from --> to (weigth)         //for every removed edge
 
 ## Code highlights
 #### Obtaining cycles
-> I tried many approaches. But any external library ended up with much higher time consumption the my simply and obviously ugly algorithm. This scary code may be replaced in future.
+> Any external library I tried resulted with much higher time consumption then my code. So this is the best and quickest way I can think of.
 
-Target is to abtain all of ![f9] combinations of edges and test every one if it is not a cycle.
+Aim is to obtain all of ![f9] quaternions of edges and test every one if it is not a cycle.
 
 ``` cs
 var edges = g.Edges;
@@ -82,12 +82,12 @@ for (int i = 0; i < edges.Count; i++)
   }
 }
 ```
-There is optimization for cycling unnecessary indexes. When `i = j` there is no need to test any `k` and `l` indexes. 
+I optimize to avoid unnecessary cycle iterations when `i = j` there is no need to test any `k` and `l` indexes. 
 
 
 #### Filter duplicit constraints
-In algorithm for generating Cycles can be created multyple cycles with same edges (reindexing edges).
-Every cycle is ordered by `Edge.Id` where `Id` is integer value and is obtained as number of line in input file for particular edge. 
+
+Cycle generating algorithm can construct mutualy isomorf cycles. Every cycle is ordered by `Edge.Id` where `Id` is integer value and is obtained as number of line in input file for particular edge. 
 Then I filtered cycles using `HashSet<Edge[]>` to obtain only unique cycles. I implemented custom comparer
 
 ```cs
@@ -167,4 +167,4 @@ public static string FormateLine<T>(
 [f6]: http://chart.apis.google.com/chart?cht=tx&chl=\bigsum_{a,b,c}x_k\geq1
 [f7]: http://chart.apis.google.com/chart?cht=tx&chl=\(a,b,c,d\)
 [f8]: http://chart.apis.google.com/chart?cht=tx&chl=\bigsum_{a,b,c,d}x_k\geq1
-[f9]: http://chart.apis.google.com/chart?cht=tx&chl={O(n^4)}
+[f9]: http://chart.apis.google.com/chart?cht=tx&chl={n^4}
