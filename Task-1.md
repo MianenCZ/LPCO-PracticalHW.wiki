@@ -1,9 +1,9 @@
 ## Task 
-As input file I am given a weighed directed graph (with no 1-cycle and 2-cycle). Task is to remove edges with minimal weight from input graph s.t. the new graph has no 3-cycle and 4-cycle.
+As input file I am given a weighed directed graph (with no 1-cycle and 2-cycle). Task is to remove edges with minimal weight from input graph so the new graph has no 3-cycle and 4-cycle.
 
 ## Linear program solution
 
-Let be ![f1] flag if is edge ![f2] removed or not and ![f3] weigth of edge ![f2]
+Let ![f1] be a flag indicating if edge ![f2] is removed or not and let ![f3] be weigth of edge ![f2]
 
 Then the **linear objective function** is: ![f4]
 
