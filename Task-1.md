@@ -27,7 +27,7 @@ printf "#OUTPUT END\n";
 end;
 ```
 #### Standard output
-Application notify user about current progress and total time.
+Application notifies user about current progress and total time.
 ```
 Variables created.
 Objective function created.
@@ -39,7 +39,7 @@ Total time: 1.019235 sec
 ```
 
 #### Solver output
-Excepl solver progress output solver at the end generates user defined output:
+Solver produces it's own output and is programed to generate solution output as folows:
 ```
 #OUTPUT:
 from --> to (weigth)         //for every removed edge
