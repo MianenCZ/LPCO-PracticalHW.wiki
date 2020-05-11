@@ -39,7 +39,7 @@ Total time: 1.019235 sec
 ```
 
 #### Solver output
-Solver produces it's own output and is programed to generate solution output as folows:
+Solver produces it's own output and alongside the solution output as folows:
 ```
 #OUTPUT:
 from --> to (weigth)         //for every removed edge
