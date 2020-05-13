@@ -13,100 +13,45 @@ For every 3-cycle ![f5] in graph: ![f6]
 
 For every 4-cycle ![f7] in graph: ![f8]
 
-## Generator output
-#### Output file
+## Application
+
+#### Run application
+
+Start program by executing:
 ```
-var x{i}, integer, >= 0, <= 1;                     // variable for every edge
-minimize obj: ({w_i} * x{i}) + ...;                // sum per every edge times weigth
-s.t. c{cond_index}: x{a} + x{b} + x{c} >= 1;       // condition for every 3-cycle
-s.t. c{cond_index}: x{a} + x{b} + x{c} + x{d}>= 1; // condition for every 4-cycle
+./nonTs.exe filename
+```
+
+#### Output file
+
+Output file `<filename>.mod` is created automaticaly.
+
+**Structure of `<filename>.mod` file:**
+
+```
+set Edges := {(A1,B1,W1),(A2,B2,W2),...}; //Logs for every edge
+var x{(i,j,w) in Edges}, binary;
+minimize obj: sum{(i,j,w) in Edges} x[i,j,w] * w;
+s.t. cycle3{(i,j,a) in Edges, (j,k,b) in Edges, (k,l,c) in Edges: l==i }: x[i,j,a] + x[j,k,b] + x[k,l,c] >= 1;
+s.t. cycle4{(i,j,a) in Edges, (j,k,b) in Edges, (k,l,c) in Edges, (l,m,d) in Edges: m==i }: x[i,j,a] + x[j,k,b] + x[k,l,c] +x[l,m,d] >= 1;
 solve;
-print "#OUTPUT:\n";
-printf (if x{i} > 0 then "{f} --> {t} ({w})\n" else ""), 3;  //write edges if are removed
+printf "#OUTPUT:\n";
+printf "OPTIMUM = %d\n", sum{(i,j,w) in Edges: x[i,j,w]>0} w;
+printf{(i,j,w) in Edges : x[i,j,w]>0} "Edge %d --> %d (%d)\n", i, j, w;
 printf "#OUTPUT END\n";
 end;
-```
-#### Standard output
-Application notifies user about current progress and total time.
-```
-Variables created.
-Objective function created.
-3-cycle constrains created.
-4-cycle constrains created.
-output code created.
-
-Total time: 1.019235 sec
 ```
 
 #### Solver output
 Solver produces it's own output alongside the solution output defined as follows:
 ```
 #OUTPUT:
+OPTIMUM = x                  //x is optimum value
 from --> to (weigth)         //for every removed edge
 #OUTPUT END
 ```
 
-## Code highlights
-#### Obtaining cycles
-> Any external library I tried resulted with much higher time consumption then my code. So this is the best and quickest way I can think of.
 
-Aim is to obtain all of ![f9] quaternions of edges and test every one if it is not a cycle.
-
-``` cs
-var edges = g.Edges;
-for (int i = 0; i < edges.Count; i++)
-{
-  for (int j = 0; j < edges.Count; j++)
-  {
-    //i,j
-    if (i != j && edges[i].B == edges[j].A) // Optimization for cycling i = j edges
-    {
-      for (int k = 0; k < edges.Count; k++)
-      {
-        //i,j,k
-        if ( i != k && j != k && edges[j].B == edges[k].A) // Optimization for cycling i = k and j = k  edges
-        {
-          for (int l = 0; l < edges.Count; l++)
-          {
-            //i,j,k,l
-            if (i != l && l != i &&( // Optimization for testing i == l and l == i  edges
-               // Test edges[i] --> edges[j] --> edges[k] --> edges[l] --> edges[i]
-               (edges[i].B == edges[j].A && edges[j].B == edges[k].A && edges[k].B == edges[l].A && edges[l].B == edges[i].A)))
-            {
-              res.Add(new[] { edges[i], edges[j], edges[k], edges[l] }.OrderBy(x => x.Id).ToArray());
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
-I optimize to avoid unnecessary cycle iterations. (When `i = j` there is no need to test any `k` and `l` indexes)
-
-#### Filter duplicit constraints
-Cycle generating algorithm can construct mutually isomorph cycles. Every cycle is ordered by `Edge.Id` where `Id` for each edge equals number of line in input file. To get unique cycles I implemented  custom comparer as follows:
-
-```cs
-public class EdgeCycleComparer : IEqualityComparer<Edge[]>
-{
-    //x is equal to y if and only if contains exact same edges in exact same order
-    public bool Equals([AllowNull] Edge[] x, [AllowNull] Edge[] y)
-    {
-        if(x is object && y is object && x.Length == y.Length)
-        {
-            for (int i = 0; i < x.Length; i++)
-            {
-                if (!Equals(x[i], y[i]))
-                    return false;
-            }
-            return true;
-        }
-        return false;
-    }
-    public int GetHashCode([DisallowNull] Edge[] obj) {...}
-}
-```
 
 #### Formating object collections
 > I want to write something like `0, 1, 2;`:
