@@ -20,6 +20,13 @@ For every 4-cycle ![f7] in graph: ![f8]
 Start program by executing:
 ```
 ./nonTs.exe filename
+Usage: nonTS.exe filename
+       Reads directed weighed graph from <filename> inputfile and converts it to Linear Program for glpsol(.exe) linear program solver.
+       Result is written into <filename>.mod file
+
+Options:
+        -h --help         Show this help
+        ?                 Show this help
 ```
 
 #### Output file
